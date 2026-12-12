@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="am" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#FAF9F4">
+    <meta name="description" content="በኡስታዝ ጄላሉል ሁሰን ቁርአን ተርኢት ለማዳመጥ የተዘጋጁ ኦፍላይን ተስማሚ ቦታ።">
+
+    <title>ኡስታዝ ጄላሉል ሁሰን — የቁርአን ድምጽ ቤተ-መጻሕፍት</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/icons/app-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script type="module" src="js/app.js"></script>
+    <script>
+      // Register the offline service worker (mobile PWA offline Quran app)
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js", { scope: "./" }).catch(() => {});
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="app-shell">
+
+      <!-- HEADER -->
+      <header class="topbar" id="home">
+        <a class="brand" href="#home" aria-label="የኡስታዝ ጄላሉል ሁሰን መነሻ">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon">
+              <use href="assets/icons.svg#brand"></use>
+            </svg>
+          </span>
+
+          <span class="brand-copy">
+            <span class="brand-name">USTAZ JELALUs HUSSEN</span>
+            <span class="brand-subtitle">የቁርአን ድምጽ ቤተ-መጻሕፍት</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <span class="offline-pill" aria-label="የተዋሐዱ የቁርአን ድምጽ ፋይሎች ተካተዋል">
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#offline"></use>
+            </svg>
+
+            <span>
+              <strong>የመሣሪያ ድምጽ</strong>
+              <small>የተዋሐዱ ፋይሎች</small>
+            </span>
+          </span>
+
+          <button class="icon-button" id="open-search" type="button" aria-label="ሱራዎችን ፈልግ">
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#search"></use>
+            </svg>
+          </button>
+
+          <button
+            class="icon-button theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="ወደ ጨለማ ገጽታ ቀይር"
+            title="ገጽታን ቀይር"
+          >
+            <svg class="icon theme-icon-light" aria-hidden="true">
+              <use href="assets/icons.svg#moon"></use>
+            </svg>
+
+            <svg class="icon theme-icon-dark" aria-hidden="true">
+              <use href="assets/icons.svg#sun"></use>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+
+        <!-- WELCOME SECTION -->
+        <section class="greeting" aria-labelledby="greeting-title">
+          <div>
+            <p class="arabic-greeting" lang="ar" dir="rtl">السلام عليكم</p>
+
+            <h1 id="greeting-title">
+              ለሰላም የሚሆን የማዳመጥ ጊዜ።
+            </h1>
+
+            <p class="greeting-subtitle">
+              ወደ ቁርአን ቃላት ለመመለስ ጸጥ ያለ ቦታ።
+            </p>
+          </div>
+
+          <span class="greeting-ornament" aria-hidden="true">
+            <svg class="icon">
+              <use href="assets/icons.svg#star"></use>
+            </svg>
+          </span>
+        </section>
+
+        <!-- HERO SECTION -->
+        <section class="hero-card" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <span class="hero-label">
+              <span></span>
+              የቁርአን ድምጽ ቤተ-መጻሕፍት
+            </span>
+
+            <p class="hero-arabic" lang="ar" dir="rtl">
+              القرآن الكريم
+            </p>
+
+            <h2 id="hero-title">
+              ቅዱስ ቁርአንን<br>
+              ያዳምጡ።
+            </h2>
+
+            <p class="hero-description">
+              አስተንትኑ፣ ያዳምጡ፣ ይተባበሩ።
+            </p>
+
+            <div class="hero-actions">
+              <button class="button button-gold" id="hero-play" type="button" disabled>
+                <span id="hero-play-label">የመሣሪያ ተነባቢ አጫውት</span>
+
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#arrow"></use>
+                </svg>
+              </button>
+
+              <a class="hero-text-link" href="#surahs">
+                ሱራዎችን ያስሱ
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <span class="hero-art-orbit"></span>
+            <span class="hero-art-orbit hero-art-orbit-inner"></span>
+
+            <svg class="hero-art-icon">
+              <use href="assets/icons.svg#quran"></use>
+            </svg>
+
+            <span class="hero-art-star hero-art-star-one">✦</span>
+            <span class="hero-art-star hero-art-star-two">✧</span>
+          </div>
+        </section>
+
+        <!-- CONTINUE LISTENING -->
+        <section
+          class="section-block"
+          id="continue-listening"
+          aria-labelledby="continue-title"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">የእርስዎ ማዳመጥ</p>
+              <h2 id="continue-title">ማዳመጥዎን ይቀጥሉ</h2>
+            </div>
+
+            <span class="section-mark" aria-hidden="true"></span>
+          </div>
+
+          <div class="empty-card listening-empty">
+            <span class="empty-symbol">
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons.svg#play"></use>
+              </svg>
+            </span>
+
+            <div class="empty-copy">
+              <h3>የማዳመጥ ጉዞዎ ከዚህ ይጀምራል</h3>
+
+              <p>
+                የተዋሐደውን ተነባቢ በዚህ መሣሪያ የተቀመጠውን
+                ቦታ ቀጥለው ያዳምጡ።
+              </p>
+            </div>
+
+            <button
+              class="quiet-action player-action"
+              id="resume-playback"
+              type="button"
+              disabled
+            >
+              ድምጹን ይቀጥሉ
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- RECENTLY PLAYED AND FAVORITES -->
+        <section class="section-block" aria-labelledby="featured-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">የእርስዎ ቤተ-መጻሕፍት</p>
+              <h2 id="featured-title">
+                በቅርቡ የተጫወቱ &amp; የተወደዱ
+              </h2>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+
+            <!-- RECENTLY PLAYED -->
+            <article class="feature-card">
+              <div class="feature-title-row">
+                <span class="feature-icon feature-icon-green">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#history"></use>
+                  </svg>
+                </span>
+
+                <h3>በቅርቡ የተጫወቱ</h3>
+              </div>
+
+              <p>ገና ምንም ሱራ አልተጫወተም።</p>
+
+              <span class="feature-note">
+                የማዳመጥ ታሪክዎ በዚህ መሣሪያ ይቆያል።
+              </span>
+            </article>
+
+            <!-- FAVORITES -->
+            <article class="feature-card">
+              <div class="feature-title-row">
+                <span class="feature-icon feature-icon-gold">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#heart"></use>
+                  </svg>
+                </span>
+
+                <h3>የተወደዱ ሱራዎች</h3>
+              </div>
+
+              <p>
+                ያስቀመጧቸው ሱራዎች እዚህ ይሰበሰባሉ።
+              </p>
+
+              <a class="quiet-action" href="#surahs">
+                ቤተ-መጻሕፍቱን ያስሱ
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+          </div>
+        </section>
+                <!-- MAIN QURAN AUDIO PLAYER -->
+        <section class="section-block" id="player" aria-labelledby="player-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">በዚህ መሣሪያ የተካተተ</p>
+              <h2 id="player-title">የቁርአን ድምጽ ማጫወቻ</h2>
+            </div>
+            <span class="heading-note">የተዋሐደ ቅጂ</span>
+          </div>
+
+          <article class="player-card">
+            <div class="player-track">
+              <div class="player-artwork" aria-hidden="true">
+                <svg class="icon">
+                  <use href="assets/icons.svg#quran"></use>
+                </svg>
+                <span>القرآن الكريم</span>
+              </div>
+
+              <div class="player-track-info">
+                <p class="bundle-overline">የመሣሪያ MP3 · 39 ፋይሎች</p>
+                <h3 id="bundle-title">ሱራ 114–109</h3>
+                <p id="bundle-description">
+                  ከአን-ናስ እስከ አል-ካፊሩን · የተዋሐደ ተነባቢ
+                </p>
+                <p class="player-reciter">
+                  አንድ የተዋሐደ የመሣሪያ MP3 · የተለዩ ሱራ ትራኮች የሉም
+                </p>
+
+                <label class="bundle-selector">
+                  <span>የድምጽ ቡድን</span>
+
+                  <select
+                    id="audio-bundle-select"
+                    aria-label="የሚጫወተውን የቁርአን ክፍል ይምረጡ"
+                  >
+                    <option value="114-109" selected>ሱራ 114–109 · ከአን-ናስ እስከ አል-ካፊሩን</option>
+                    <option value="108-103">ሱራ 108–103 · ከአል-ካውሰር እስከ አል-ዐስር</option>
+                    <option value="102-99">ሱራ 102–99 · ከአት-ተካሱር እስከ አዝ-ዘልዘላህ</option>
+                    <option value="98-97">ሱራ 98–97 · ከአል-በዪናህ እስከ አል-ቀድር</option>
+                    <option value="96-95">ሱራ 96–95 · ከአል-ዐለቅ እስከ አት-ቲን</option>
+                    <option value="94-93">ሱራ 94–93 · ከአሽ-ሸርሕ እስከ አድ-ዱሓ</option>
+                    <option value="92-91">ሱራ 92–91 · ከአል-ለይል እስከ አሽ-ሸምስ</option>
+                    <option value="90">ሱራ 90 · አል-በለድ</option>
+                    <option value="89">ሱራ 89 · አል-ፈጅር</option>
+                    <option value="88">ሱራ 88 · አል-ጋሺያህ</option>
+                    <option value="87-86">ሱራ 87–86 · ከአል-አዕላ እስከ አጥ-ጣሪቅ</option>
+                    <option value="58">ሱራ 58</option>
+                    <option value="59">ሱራ 59</option>
+                    <option value="61">ሱራ 61</option>
+                    <option value="62">ሱራ 62</option>
+                    <option value="63">ሱራ 63</option>
+                    <option value="64">ሱራ 64</option>
+                    <option value="65">ሱራ 65</option>
+                    <option value="66">ሱራ 66</option>
+                    <option value="67">ሱራ 67</option>
+                    <option value="68">ሱራ 68</option>
+                    <option value="69">ሱራ 69</option>
+                    <option value="70">ሱራ 70</option>
+                    <option value="71">ሱራ 71</option>
+                    <option value="72">ሱራ 72</option>
+                    <option value="73">ሱራ 73</option>
+                    <option value="74">ሱራ 74</option>
+                    <option value="76">ሱራ 76</option>
+                    <option value="77">ሱራ 77</option>
+                    <option value="78">ሱራ 78</option>
+                    <option value="79">ሱራ 79</option>
+                    <option value="80">ሱራ 80</option>
+                    <option value="81">ሱራ 81</option>
+                    <option value="82">ሱራ 82</option>
+                    <option value="83">ሱራ 83</option>
+                    <option value="84">ሱራ 84</option>
+                    <option value="85">ሱራ 85</option>
+                    <option value="85">ሱራ 85 · አል-ቡሩጅ</option>
+                    <option value="84">ሱራ 84 · አል-እንሽቃቅ</option>
+                    <option value="83">ሱራ 83 · አል-ሙጣፊፊን</option>
+                    <option value="82">ሱራ 82 · አል-እንፊጣር</option>
+                    <option value="81">ሱራ 81 · አት-ታክዊር</option>
+                    <option value="80">ሱራ 80 · ዓበሳ</option>
+                    <option value="79">ሱራ 79 · አን-ናዚዓት</option>
+                    <option value="78">ሱራ 78 · አን-ናባ</option>
+                    <option value="77">ሱራ 77 · አል-ሙርሰላት</option>
+                    <option value="76">ሱራ 76 · አል-እንሳን</option>
+                    <option value="74">ሱራ 74 · አል-ሙዳስሲር</option>
+                    <option value="73">ሱራ 73 · አል-ሙዛምሚል</option>
+                    <option value="72">ሱራ 72 · አል-ጂን</option>
+                    <option value="71">ሱራ 71 · ኑሕ</option>
+                    <option value="70">ሱራ 70 · አል-ማዓሪጅ</option>
+                    <option value="69">ሱራ 69 · አል-ሐቃ</option>
+                    <option value="68">ሱራ 68 · አል-ቀለም</option>
+                    <option value="67">ሱራ 67 · አል-ሙልክ</option>
+                    <option value="66">ሱራ 66 · አት-ታሕሪም</option>
+                    <option value="65">ሱራ 65 · አት-ጠለቅ</option>
+                    <option value="64">ሱራ 64 · አት-ተጋቡን</option>
+                    <option value="63">ሱራ 63 · አል-ሙናፊቁን</option>
+                    <option value="62">ሱራ 62 · አል-ጁሙዓ</option>
+                    <option value="61">ሱራ 61 · አስ-ሳፍ</option>
+                    <option value="59-1">ሱራ 59 ክፍል 1 · አል-ሐሽር</option>
+                    <option value="59-2">ሱራ 59 ክፍል 2 · አል-ሐሽር</option>
+                    <option value="58-1">ሱራ 58 ክፍል 1 · አል-ሙጃዳላ</option>
+                    <option value="58-2">ሱራ 58 ክፍል 2 · አል-ሙጃዳላ</option>
+                    <option value="75">Surah 75 · Al-Qiyamah</option>
+                    <option value="60" disabled>Surah 60 · Audio unavailable</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="player-controls">
+              <div class="player-progress">
+                <label class="sr-only" for="playback-seek">የቅጂው ቦታ</label>
+                <input
+                  id="playback-seek"
+                  type="range"
+                  min="0"
+                  max="0"
+                  value="0"
+                  step="0.1"
+                  disabled
+                >
+
+                <div class="time-row">
+                  <span id="playback-current">0:00</span>
+                  <span id="playback-duration">--:--</span>
+                </div>
+              </div>
+
+              <div class="player-control-row">
+                <button class="player-option" id="previous-surah" type="button" aria-label="Previous Surah" disabled>
+                  <span aria-hidden="true">←</span>
+                  <span>Previous</span>
+                </button>
+
+                <button class="player-option" id="repeat-toggle" type="button" aria-pressed="false" aria-label="ቅጂውን መድገም ጠፍቷል" disabled>
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#repeat"></use>
+                  </svg>
+                  <span>ድገም</span>
+                </button>
+
+                <button class="player-main-button" id="play-toggle" type="button" aria-label="ተነባቢውን አጫውት" disabled>
+                  <svg class="icon play-symbol" aria-hidden="true">
+                    <use href="assets/icons.svg#play"></use>
+                  </svg>
+                  <svg class="icon pause-symbol" aria-hidden="true">
+                    <use href="assets/icons.svg#pause"></use>
+                  </svg>
+                </button>
+
+                <button class="player-option" id="next-surah" type="button" aria-label="Next Surah" disabled>
+                  <span>Next</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+
+                <label class="speed-control">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#speed"></use>
+                  </svg>
+                  <span class="sr-only">የማጫወቻ ፍጥነት</span>
+
+                  <select id="playback-speed" aria-label="የማጫወቻ ፍጥነት" disabled>
+                    <option value="0.75">0.75×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                  </select>
+                </label>
+              </div>
+
+              <p class="player-status" id="player-status" role="status" aria-live="polite">
+                የመሣሪያ ድምጹን በመፈተሽ ላይ…
+              </p>
+            </div>
+
+            <audio
+              id="local-audio"
+              preload="metadata"
+              playsinline
+              src="assets/audio/surahs-114-to-109-combined.mp3"
+            ></audio>
+          </article>
+        </section>
+
+        <section class="section-block" id="combined-surahs" aria-labelledby="combined-surahs-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">በመሣሪያው ላይ የተቀመጠ</p>
+              <h2 id="combined-surahs-title">የተያያዙ የድምጽ ቅጂዎች</h2>
+            </div>
+            <span class="heading-note">የአካባቢ ድምጽ</span>
+          </div>
+          <div class="range-audio-list" id="combined-audio-list"></div>
+        </section>
+
+        <section class="section-block" id="local-surahs">
+          <div class="range-audio-list" id="range-audio-list"></div>
+        </section>
+
+        <!-- ADDITIONAL SURA AUDIO: 58–84 -->
+        <section
+          class="section-block offline-section"
+          id="additional-surahs-58-84"
+          aria-labelledby="additional-surahs-title"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ADDITIONAL LOCAL AUDIO</p>
+              <h2 id="additional-surahs-title">Surahs 58–84</h2>
+              <p class="library-intro">
+                These are additional independent audio players.
+                Your existing Surahs 85–114 remain unchanged.
+              </p>
+            </div>
+
+            <span class="heading-note">27 Surahs</span>
+          </div>
+
+          <div class="range-audio-list" id="additional-surahs-list">
+
+            <!-- SURAH 58 -->
+            <article class="bundle-card additional-surah-card" data-surah="58">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 58 – Al-Mujadilah</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 58</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 58-1.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 59 -->
+            <article class="bundle-card additional-surah-card" data-surah="59">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 59 – Al-Hashr</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 59</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 59-1.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 60 -->
+            <article class="bundle-card additional-surah-card" data-surah="60">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 60 – Al-Mumtahanah</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 60</p>
+                </div>
+              </div>
+
+              <p class="bundle-subtitle">ሱራ 60 የድምጽ ፋይል የለም።</p>
+              <audio controls preload="none" playsinline class="additional-audio-player" disabled aria-disabled="true" aria-label="Surah 60 audio unavailable">
+                <source src="assets/audio/surah-60.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 61 -->
+            <article class="bundle-card additional-surah-card" data-surah="61">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 61 – As-Saff</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 61</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 61.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 62 -->
+            <article class="bundle-card additional-surah-card" data-surah="62">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 62 – Al-Jumu'ah</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 62</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 62.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 63 -->
+            <article class="bundle-card additional-surah-card" data-surah="63">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 63 – Al-Munafiqun</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 63</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 63.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 64 -->
+            <article class="bundle-card additional-surah-card" data-surah="64">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 64 – At-Taghabun</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 64</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 64.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 65 -->
+            <article class="bundle-card additional-surah-card" data-surah="65">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 65 – At-Talaq</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 65</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 65.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 66 -->
+            <article class="bundle-card additional-surah-card" data-surah="66">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 66 – At-Tahrim</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 66</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 66.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 67 -->
+            <article class="bundle-card additional-surah-card" data-surah="67">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 67 – Al-Mulk</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 67</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 67.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 68 -->
+            <article class="bundle-card additional-surah-card" data-surah="68">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 68 – Al-Qalam</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 68</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 68.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 69 -->
+            <article class="bundle-card additional-surah-card" data-surah="69">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon">
+                    <use href="assets/icons.svg#sound"></use>
+                  </svg>
+                </span>
+
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 69 – Al-Haqqah</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 69</p>
+                </div>
+              </div>
+
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 69.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+                        <!-- SURAH 70 -->
+            <article class="bundle-card additional-surah-card" data-surah="70">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 70 – Al-Ma'arij</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 70</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 70.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 71 -->
+            <article class="bundle-card additional-surah-card" data-surah="71">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 71 – Nuh</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 71</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 71.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 72 -->
+            <article class="bundle-card additional-surah-card" data-surah="72">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 72 – Al-Jinn</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 72</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 72.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 73 -->
+            <article class="bundle-card additional-surah-card" data-surah="73">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 73 – Al-Muzzammil</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 73</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 73.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 74 -->
+            <article class="bundle-card additional-surah-card" data-surah="74">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 74 – Al-Muddaththir</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 74</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 74.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 75 -->
+            <article class="bundle-card additional-surah-card" data-surah="75">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 75 – Al-Qiyamah</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 75</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 75.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 76 -->
+            <article class="bundle-card additional-surah-card" data-surah="76">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 76 – Al-Insan</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 76</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 76.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 77 -->
+            <article class="bundle-card additional-surah-card" data-surah="77">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 77 – Al-Mursalat</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 77</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 77.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 78 -->
+            <article class="bundle-card additional-surah-card" data-surah="78">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 78 – An-Naba</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 78</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 78.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 79 -->
+            <article class="bundle-card additional-surah-card" data-surah="79">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 79 – An-Nazi'at</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 79</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 79.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 80 -->
+            <article class="bundle-card additional-surah-card" data-surah="80">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 80 – Abasa</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 80</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 80.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 81 -->
+            <article class="bundle-card additional-surah-card" data-surah="81">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 81 – At-Takwir</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 81</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 81.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 82 -->
+            <article class="bundle-card additional-surah-card" data-surah="82">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 82 – Al-Infitar</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 82</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 82.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 83 -->
+            <article class="bundle-card additional-surah-card" data-surah="83">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 83 – Al-Mutaffifin</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 83</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 83.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+
+            <!-- SURAH 84 -->
+            <article class="bundle-card additional-surah-card" data-surah="84">
+              <div class="bundle-main">
+                <span class="bundle-art" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons.svg#sound"></use></svg>
+                </span>
+                <div>
+                  <p class="bundle-overline">LOCAL QURAN AUDIO</p>
+                  <h3>Surah 84 – Al-Inshiqaq</h3>
+                  <p class="bundle-subtitle">Audio track · Surah 84</p>
+                </div>
+              </div>
+              <audio controls preload="none" playsinline class="additional-audio-player">
+                <source src="assets/audio/sura 84.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+              </audio>
+            </article>
+<!-- =====================================
+     QUR'AN AUDIO: SURAHS 85–114
+     One complete audio file per Surah
+====================================== -->
+
+<section class="surah-library" id="surahs-85-114">
+    <h2>Surahs 85–114</h2>
+    <p>Listen to individual recitations and the combined 114–109 recording.</p>
+
+    <div class="surah-list">
+
+        <div class="surah-card">
+            <h3>85. Al-Buruj</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/sura 85.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>86. At-Tariq</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-87-to-86-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>87. Al-A'la</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-87-to-86-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>88. Al-Ghashiyah</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surah-88.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>89. Al-Fajr</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surah-89.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>90. Al-Balad</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surah-90.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>91. Ash-Shams</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-92-to-91-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>92. Al-Layl</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-92-to-91-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>93. Ad-Duha</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-94-to-93-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>94. Ash-Sharh</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-94-to-93-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>95. At-Tin</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-96-to-95-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>96. Al-Alaq</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-96-to-95-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>97. Al-Qadr</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-98-to-97-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>98. Al-Bayyinah</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-98-to-97-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>99. Az-Zalzalah</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-102-to-99-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>100. Al-Adiyat</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-102-to-99-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>101. Al-Qariah</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-102-to-99-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>102. At-Takathur</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-102-to-99-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>103. Al-Asr</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-108-to-103-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>104. Al-Humazah</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-108-to-103-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>105. Al-Fil</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-108-to-103-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>106. Quraysh</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-108-to-103-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>107. Al-Ma'un</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-108-to-103-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>108. Al-Kawthar</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-108-to-103-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="surah-card">
+            <h3>114–109. An-Nas → Al-Kafirun</h3>
+            <audio controls preload="none">
+                <source src="assets/audio/surahs-114-to-109-combined.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+    </div>
+</section>
+          </div>
+        </section>
+                <!-- FOOTER -->
+        <footer class="footer-note">
+          <span aria-hidden="true">✦</span>
+          <span>ማዳመጥዎ ሰላም ያመጣል።</span>
+        </footer>
+
+      </div>
+      <!-- END APP SHELL -->
+
+      <!-- BOTTOM NAVIGATION -->
+      <nav class="bottom-nav" aria-label="ዋና አሰሳ">
+
+        <a class="nav-item is-active" href="#home" aria-current="page">
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#home"></use>
+          </svg>
+          <span>መነሻ</span>
+        </a>
+
+        <a class="nav-item" href="#surahs">
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#quran"></use>
+          </svg>
+          <span>ሱራዎች</span>
+        </a>
+
+        <a class="nav-item" href="#player">
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#play"></use>
+          </svg>
+          <span>ማጫወቻ</span>
+        </a>
+
+        <button
+          class="nav-item nav-item-disabled"
+          type="button"
+          disabled
+          title="የተወደዱ በሚቀጥለው ደረጃ ይታከላሉ"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#heart"></use>
+          </svg>
+          <span>ተወዳጆች</span>
+        </button>
+
+      </nav>
+
+    </body>
+</html>

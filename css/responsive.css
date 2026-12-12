@@ -1,0 +1,491 @@
+@media (min-width: 900px) {
+  .app-shell {
+    padding-top: 2rem;
+  }
+
+  .topbar {
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-card {
+    min-height: 21rem;
+  }
+
+  .hero-art-orbit {
+    width: 14rem;
+    height: 14rem;
+  }
+
+  .hero-art-orbit-inner {
+    width: 10rem;
+    height: 10rem;
+  }
+
+  .hero-art-icon {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .section-block {
+    margin-block: 3.2rem;
+  }
+
+  .feature-card {
+    min-height: 10rem;
+    padding: 1.25rem;
+  }
+
+  .popular-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .surah-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .surah-card {
+    min-height: 8.7rem;
+    padding: 0.95rem 1rem 0.8rem;
+  }
+
+  .bottom-nav {
+    bottom: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    width: min(100% - 2rem, 34rem);
+    padding-top: 1rem;
+    padding-bottom: 6.6rem;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    margin-bottom: 1.55rem;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+  }
+
+  .brand-name {
+    font-size: 0.69rem;
+    letter-spacing: 0.065em;
+  }
+
+  .brand-subtitle {
+    font-size: 0.66rem;
+  }
+
+  .brand-mark,
+  .icon-button {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .offline-pill {
+    min-height: 2.5rem;
+    padding: 0.35rem 0.55rem;
+  }
+
+  .offline-pill strong {
+    font-size: 0.52rem;
+  }
+
+  .offline-pill small {
+    font-size: 0.58rem;
+  }
+
+  .greeting {
+    margin-bottom: 1.1rem;
+  }
+
+  .greeting h1 {
+    font-size: 1.4rem;
+  }
+
+  .greeting-subtitle {
+    max-width: 18rem;
+    font-size: 0.75rem;
+  }
+
+  .greeting-ornament {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+
+  .hero-card {
+    min-height: 17.5rem;
+    padding: 1.35rem 1.2rem;
+    border-radius: 1.35rem;
+  }
+
+  .hero-copy {
+    width: 76%;
+  }
+
+  .hero-label {
+    font-size: 0.55rem;
+  }
+
+  .hero-arabic {
+    font-size: 1.6rem;
+  }
+
+  .hero-card h2 {
+    font-size: clamp(1.9rem, 8vw, 2.4rem);
+  }
+
+  .hero-description {
+    font-size: 0.76rem;
+  }
+
+  .hero-art {
+    width: 28%;
+    inset-inline-end: -0.6rem;
+  }
+
+  .hero-art-orbit {
+    width: 6.7rem;
+    height: 6.7rem;
+    box-shadow: 0 0 0 0.7rem rgb(255 255 255 / 3%), 0 0 0 1.4rem rgb(255 255 255 / 2%);
+  }
+
+  .hero-art-orbit-inner {
+    width: 4.8rem;
+    height: 4.8rem;
+    box-shadow: none;
+  }
+
+  .hero-art-icon {
+    width: 3.3rem;
+    height: 3.3rem;
+  }
+
+  .hero-art-star-one {
+    inset-inline-end: 10%;
+  }
+
+  .hero-art-star-two {
+    inset-inline-start: 0;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 0.7rem 1rem;
+  }
+
+  .button-gold {
+    min-height: 2.65rem;
+    padding-inline: 0.8rem;
+    font-size: 0.72rem;
+  }
+
+  .hero-text-link {
+    font-size: 0.7rem;
+  }
+
+  .section-block {
+    margin-block: 2.2rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .feature-card {
+    min-height: 7.6rem;
+    padding: 0.9rem;
+  }
+
+  .feature-title-row {
+    margin-bottom: 0.5rem;
+  }
+
+  .bundle-card {
+    padding: 0.85rem 0.8rem 0.7rem;
+  }
+
+  .bundle-main {
+    gap: 0.65rem;
+  }
+
+  .bundle-art {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+
+  .bundle-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .bundle-subtitle {
+    max-width: 14rem;
+    font-size: 0.63rem;
+  }
+
+  .bundle-status {
+    align-self: flex-start;
+    margin-top: 0.2rem;
+    font-size: 0.57rem;
+  }
+
+  .bundle-status .icon {
+    width: 0.78rem;
+    height: 0.78rem;
+  }
+
+  .player-card {
+    padding: 0.85rem;
+  }
+
+  .player-track {
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .player-artwork {
+    width: 4.2rem;
+    height: 4.2rem;
+    border-radius: 0.8rem;
+  }
+
+  .player-artwork .icon {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .player-artwork span {
+    font-size: 0.8rem;
+  }
+
+  .player-track-info h3 {
+    font-size: 1.05rem;
+  }
+
+  .player-track-info > p:not(.bundle-overline) {
+    font-size: 0.65rem;
+  }
+
+  .player-track-info .player-reciter {
+    font-size: 0.61rem;
+  }
+
+  .bundle-surah-list {
+    gap: 0.35rem;
+  }
+
+  .bundle-surah-chip {
+    padding: 0.3rem 0.45rem;
+    font-size: 0.6rem;
+  }
+
+  .bundle-disclaimer {
+    font-size: 0.62rem;
+  }
+
+  .popular-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .popular-card {
+    min-height: 4.7rem;
+    padding: 0.65rem;
+  }
+
+  .library-heading {
+    align-items: center;
+  }
+
+  .library-intro {
+    max-width: 19rem;
+    font-size: 0.71rem;
+  }
+
+  .library-count {
+    min-width: 3.7rem;
+    min-height: 3.7rem;
+  }
+
+  .library-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .library-search,
+  .sort-control {
+    min-height: 3rem;
+  }
+
+  .sort-control {
+    justify-content: space-between;
+  }
+
+  .sort-control select {
+    max-width: none;
+    flex: 1 1 auto;
+    text-align: end;
+  }
+
+  .filter-row {
+    gap: 0.4rem;
+  }
+
+  .filter-chip {
+    min-height: 2.1rem;
+    padding-inline: 0.65rem;
+    font-size: 0.66rem;
+  }
+
+  .offline-filter {
+    margin-inline-start: 0;
+  }
+
+  .library-results-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .classification-legend {
+    text-align: start;
+  }
+
+  .surah-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .surah-card {
+    min-height: 8.3rem;
+    padding: 0.7rem 0.65rem 0.6rem;
+  }
+
+  .surah-number {
+    width: 1.65rem;
+    height: 1.65rem;
+    font-size: 0.58rem;
+  }
+
+  .surah-arabic {
+    font-size: 1.3rem;
+  }
+
+  .surah-card h3 {
+    font-size: 0.72rem;
+  }
+
+  .surah-translation {
+    font-size: 0.6rem;
+  }
+
+  .surah-meta {
+    font-size: 0.55rem;
+  }
+
+  .audio-availability {
+    gap: 0.12rem;
+    font-size: 0.51rem;
+  }
+
+  .audio-availability .icon {
+    width: 0.67rem;
+    height: 0.67rem;
+  }
+
+  .metadata-credit {
+    font-size: 0.59rem;
+  }
+
+  .bottom-nav {
+    width: min(calc(100% - 1rem), 32rem);
+    min-height: 4rem;
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .nav-item {
+    min-width: 3.7rem;
+    padding-inline: 0.4rem;
+  }
+
+  .player-main-button {
+    width: 2.85rem;
+    height: 2.85rem;
+  }
+
+  .player-option {
+    gap: 0.25rem;
+    padding-inline: 0.35rem;
+    font-size: 0.63rem;
+  }
+
+  .speed-control {
+    gap: 0.18rem;
+    padding-inline: 0.35rem;
+  }
+
+  .speed-control select {
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .app-shell {
+    width: calc(100% - 1.5rem);
+  }
+
+  .brand-name {
+    font-size: 0.62rem;
+  }
+
+  .brand-mark,
+  .icon-button {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+
+  .offline-pill {
+    gap: 0.3rem;
+    padding-inline: 0.4rem;
+  }
+
+  .offline-pill .icon {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .hero-copy {
+    width: 80%;
+  }
+
+  .hero-art {
+    width: 25%;
+  }
+
+  .hero-actions {
+    gap: 0.55rem;
+  }
+
+  .popular-card {
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .popular-number {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .surah-card {
+    min-height: 8.6rem;
+    padding-inline: 0.55rem;
+  }
+
+  .nav-item {
+    min-width: 3.15rem;
+  }
+}

@@ -1,0 +1,102 @@
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("../assets/fonts/NotoNaskhArabic.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --page: #FAF9F4;
+  --surface: #FFFFFF;
+  --surface-muted: #F4F3EC;
+  --surface-tint: #EEF3EF;
+  --ink: #1F2937;
+  --ink-soft: #66716B;
+  --ink-muted: #8A938D;
+  --line: #E7E5DC;
+  --emerald: #064E3B;
+  --emerald-dark: #022C22;
+  --emerald-tint: #E8F0EC;
+  --gold: #C5A059;
+  --gold-pale: #F4EDDD;
+  --danger: #A95353;
+  --shadow-card: 0 8px 26px rgb(34 47 39 / 6%);
+  --shadow-float: 0 14px 40px rgb(12 40 29 / 18%);
+  --focus: #A77D32;
+  --accent: #3B82F6;
+  --accent-tint: #EAF2FE;
+  --page-gradient: radial-gradient(ellipse at 4% 2%, rgb(226 234 224 / 52%), transparent 25rem);
+  --border-light: #D9E5DC;
+  --hero-gradient: linear-gradient(116deg, #022C22 0%, #064E3B 64%, #17664C 100%);
+  --hero-border: rgb(255 255 255 / 13%);
+  --hero-border-inner: rgb(255 255 255 / 10%);
+  --hero-label-color: #E6D39E;
+  --hero-arabic-color: #E8CD8D;
+  --hero-desc-color: rgb(255 255 255 / 76%);
+  --btn-gold-bg: #D9BC77;
+  --btn-gold-text: #1F3329;
+  --btn-gold-hover: #E8D19A;
+  --btn-gold-focus: rgb(232 205 141 / 46%);
+  --btn-gold-shadow: 0 5px 12px rgb(0 0 0 / 13%);
+  --btn-gold-focus-ring: rgb(255 255 255 / 3%), 0 0 0 2.3rem rgb(255 255 255 / 2%);
+  --btn-gold-border: rgb(232 205 141 / 30%);
+  --btn-gold-focus-drop: rgb(0 0 0 / 18%);
+  --additional-header-bg: #E8CD8D;
+  --additional-card-border: rgb(255 255 255 / 15%);
+  --additional-card-gradient: linear-gradient(145deg, #064E3B, #022C22);
+  --additional-card-text: #E8CD8D;
+  --audio-progress-bg: rgba(198, 160, 89, 0.12);
+  --focus-ring-gold: rgb(197 160 89 / 14%);
+  --white: #fff;
+  --footer-text: #fff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111B17;
+  --surface: #19251F;
+  --surface-muted: #202D26;
+  --surface-tint: #21362C;
+  --ink: #F1F4EF;
+  --ink-soft: #B7C2BA;
+  --ink-muted: #91A097;
+  --line: #34443B;
+  --emerald: #8DB8A0;
+  --emerald-dark: #DCEBE1;
+  --emerald-tint: #22382C;
+  --gold: #D5B66F;
+  --gold-pale: #3B3424;
+  --danger: #D89494;
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 16%);
+  --shadow-float: 0 14px 40px rgb(0 0 0 / 35%);
+  --focus: #E3C985;
+  --accent: #7EB1FF;
+  --accent-tint: #223349;
+  --page-gradient: radial-gradient(ellipse at 4% 2%, rgb(30 50 40 / 40%), transparent 25rem);
+  --border-light: #34443B;
+  --hero-gradient: linear-gradient(116deg, #0A3D30 0%, #105A45 64%, #1A7A5E 100%);
+  --hero-border: rgb(255 255 255 / 8%);
+  --hero-border-inner: rgb(255 255 255 / 6%);
+  --hero-label-color: #D5B66F;
+  --hero-arabic-color: #C5A059;
+  --hero-desc-color: rgb(255 255 255 / 70%);
+  --btn-gold-bg: #C5A059;
+  --btn-gold-text: #111B17;
+  --btn-gold-hover: #D5B66F;
+  --btn-gold-focus: rgb(197 160 89 / 40%);
+  --btn-gold-shadow: 0 5px 12px rgb(0 0 0 / 25%);
+  --btn-gold-focus-ring: rgb(0 0 0 / 15%), 0 0 0 2.3rem rgb(0 0 0 / 10%);
+  --btn-gold-border: rgb(197 160 89 / 25%);
+  --btn-gold-focus-drop: rgb(0 0 0 / 30%);
+  --additional-header-bg: #8DB8A0;
+  --additional-card-border: rgb(255 255 255 / 10%);
+  --additional-card-gradient: linear-gradient(145deg, #105A45, #0A3D30);
+  --additional-card-text: #D5B66F;
+  --audio-progress-bg: rgba(213, 182, 111, 0.15);
+  --focus-ring-gold: rgb(213 182 111 / 20%);
+  --white: #fff;
+  --footer-text: #F1F4EF;
+}
+PY
