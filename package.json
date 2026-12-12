@@ -1,11 +1,17 @@
+
 {
-  "name": "ustaz-jelalul-hussen",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "description": "Offline-first Islamic learning platform",
+  "name": "jelalu-app",
+  "version": "1.0.0",
+  "description": "Ustaz Jelalul Hussen Quran Audio App",
   "scripts": {
-    "build": "node scripts/build.js",
-    "dev": "npm run build && node scripts/serve.js"
-  }
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  },
+  "type": "module"
 }
