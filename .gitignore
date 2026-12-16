@@ -1,1 +1,23 @@
 node_modules/
+
+# Android / Gradle build outputs
+.android/
+build/
+.gradle/
+*.iml
+*.keystore
+*.jks
+local.properties
+**/generated/
+**/captures/
+**/externalNativeBuild/
+**/cxx/
+**/.externalNativeBuild/
+
+# Capacitor / web build (generated; do not commit generated web assets — regenerate via npm run build + npx cap sync)
+dist/
+android/app/src/main/assets/public/
+
+# OS
+.DS_Store
+Thumbs.db
