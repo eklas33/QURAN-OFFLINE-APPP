@@ -1,5 +1,5 @@
 // Service worker — offline-first Quran audio library (Ustaz Jelalul Hussen)
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `ujh-static-${VERSION}`;
 const AUDIO_CACHE = `ujh-audio-${VERSION}`;
 

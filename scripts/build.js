@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = resolve(projectRoot, "dist");
-const webAssets = ["index.html", "manifest.json", "css", "js", "assets"];
+const webAssets = ["index.html", "manifest.json", "sw.js", "css", "js", "assets"];
 
 await mkdir(outputDirectory, { recursive: true });
 for (const asset of webAssets) {

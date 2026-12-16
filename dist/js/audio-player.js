@@ -126,13 +126,19 @@ export function initializeAudioPlayer() {
   if (repeat) repeat.disabled = false;
   let bundleId = localStorage.getItem(BUNDLE_KEY);
   let repeating = localStorage.getItem(REPEAT_KEY) === "true";
+  audio.loop = repeating;
   if (!BUNDLES[bundleId] || !NAV_SURAH_NUMBERS.includes(bundleId)) bundleId = "84";
   let trackIndex = 0;
   // Index of the current bundle in the nav list. Combined bundles (e.g.
   // "114-109") are their own nav entries, so prev/next always work.
   const nearestNavIndex = () => {
-    const asString = String(bundleId);
-    return NAV_SURAH_NUMBERS.indexOf(asString);
+    const exact = NAV_SURAH_NUMBERS.indexOf(String(bundleId));
+    if (exact >= 0) return exact; // flat id (e.g. "46-2") or single surah ("84")
+    // Parent bundle loaded as a multi-part surah (e.g. "46"): its current
+    // part sits at firstPart + trackIndex in the flat nav list.
+    const firstPart = NAV_SURAH_NUMBERS.indexOf(`${bundleId}-1`);
+    if (firstPart >= 0) return firstPart + trackIndex;
+    return -1;
   };
   const rangeIndex = () => NAV_SURAH_NUMBERS.indexOf(Number(bundleId));
   const syncNavigation = () => {
@@ -170,6 +176,7 @@ export function initializeAudioPlayer() {
     if (description) description.textContent = tracks[0].description;
     const saved = resumeSaved ? Number(localStorage.getItem(positionKey()) || 0) : 0;
     audio.src = tracks[trackIndex].src;
+    audio.loop = repeating;
     audio.load();
     if (seek) { seek.disabled = true; seek.value = "0"; seek.max = "0"; }
     playToggle.disabled = true;
@@ -196,8 +203,20 @@ export function initializeAudioPlayer() {
     speed.addEventListener("change", () => { audio.playbackRate = Number(speed.value); localStorage.setItem(SPEED_KEY, speed.value); });
   }
   if (repeat) {
-    const syncRepeat = () => { repeat.setAttribute("aria-pressed", String(repeating)); repeat.classList.toggle("is-active", repeating); };
-    repeat.addEventListener("click", () => { repeating = !repeating; localStorage.setItem(REPEAT_KEY, String(repeating)); syncRepeat(); });
+    const syncRepeat = () => {
+      audio.loop = repeating;
+      repeat.setAttribute("aria-pressed", String(repeating));
+      repeat.classList.toggle("is-active", repeating);
+      const label = repeating ? "ቅጂውን መድገም በርቷል" : "ቅጂውን መድገም ጠፍቷል";
+      repeat.setAttribute("aria-label", label);
+      repeat.title = label;
+    };
+    repeat.addEventListener("click", () => {
+      repeating = !repeating;
+      localStorage.setItem(REPEAT_KEY, String(repeating));
+      syncRepeat();
+      setStatus(repeating ? "🔁 ድግግሞሽ በርቷል (Repeat ON — ይህ ድምጽ ያለማቋረጥ ይጫወታል)" : "▶️ ድግግሞሽ ጠፍቷል (Repeat OFF)");
+    });
     syncRepeat();
   }
   if (select) select.addEventListener("change", () => loadBundle(select.value, true));
@@ -222,6 +241,10 @@ export function initializeAudioPlayer() {
     if (!audio.paused) localStorage.setItem(positionKey(), String(audio.currentTime));
   });
   audio.addEventListener("ended", () => {
+    // Repeat has top priority: loop the CURRENT track/part again and again.
+    // (With audio.loop=true the browser normally loops and 'ended' never
+    // fires; this is a fallback for that path.)
+    if (repeating) { audio.currentTime = 0; play(); return; }
     const tracks = tracksFor(bundleId);
     if (trackIndex < tracks.length - 1) {
       trackIndex += 1;
