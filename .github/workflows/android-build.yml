@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-apk:
     name: Build Debug APK
@@ -30,15 +34,121 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install Android SDK CLI tools, platform, build-tools
-        uses: android-actions/setup-android@v3
+      # setup-android installs a pinned cmdline-tools release and platform-tools.
+      # It does not create the cmdline-tools/latest layout, so the next step
+      # installs the current CLI tools into that canonical path.
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+          accept-android-sdk-licenses: true
 
-      - name: Install Android platform 37
+      - name: Install cmdline-tools/latest
+        shell: bash
         run: |
-          sdkmanager --install "platforms;android-37" "platform-tools"
-          sdkmanager --update
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
-          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          set -euo pipefail
+
+          : "${ANDROID_SDK_ROOT:=$HOME/.android/sdk}"
+          : "${ANDROID_HOME:=$ANDROID_SDK_ROOT}"
+          export ANDROID_SDK_ROOT ANDROID_HOME
+          {
+            echo "ANDROID_HOME=$ANDROID_HOME"
+            echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          } >> "$GITHUB_ENV"
+
+          PINNED_SDK_MANAGER="$(command -v sdkmanager)"
+          echo "Pinned cmdline-tools sdkmanager: $PINNED_SDK_MANAGER"
+          "$PINNED_SDK_MANAGER" --version
+
+          # setup-android uses cmdline-tools/<version>; the canonical path
+          # expected by Android docs and Gradle-friendly setups is
+          # $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.
+          "$PINNED_SDK_MANAGER" "cmdline-tools;latest" || true
+
+          SDK_MANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDK_MANAGER" ]; then
+            echo "cmdline-tools/latest missing; downloading current CLI tools directly." >&2
+            rm -rf "$ANDROID_HOME/cmdline-tools/latest"
+            mkdir -p "$ANDROID_HOME/cmdline-tools" "$RUNNER_TEMP/cmdline-tools-install"
+            curl -fL --retry 3 \
+              "https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip" \
+              -o "$RUNNER_TEMP/cmdline-tools.zip"
+            unzip -q "$RUNNER_TEMP/cmdline-tools.zip" -d "$RUNNER_TEMP/cmdline-tools-install"
+            rm -rf "$ANDROID_HOME/cmdline-tools/latest"
+            mv "$RUNNER_TEMP/cmdline-tools-install/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          fi
+
+          "$SDK_MANAGER" --version
+          echo "SDK_MANAGER=$SDK_MANAGER" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Install Android SDK packages and licenses
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          : "${ANDROID_SDK_ROOT:=$HOME/.android/sdk}"
+          : "${ANDROID_HOME:=$ANDROID_SDK_ROOT}"
+          export ANDROID_SDK_ROOT ANDROID_HOME
+          SDK_MANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDK_MANAGER"
+
+          # API 37.0 is the exact package name. "android-37" is not a valid
+          # sdkmanager package and is the likely cause of the previous failure.
+          "$SDK_MANAGER" --install \
+            "platform-tools" \
+            "platforms;android-37.0" \
+            "build-tools;37.0.0" \
+            "build-tools;36.0.0"
+
+          # Accept all licenses non-interactively, then verify acceptance.
+          # pipefail is disabled for this pipeline because `yes` can be killed by
+          # SIGPIPE once sdkmanager exits; capture sdkmanager's status instead.
+          set +o pipefail
+          yes | "$SDK_MANAGER" --licenses
+          LICENSE_STATUS="${PIPESTATUS[1]}"
+          set -o pipefail
+          test "$LICENSE_STATUS" -eq 0
+          "$SDK_MANAGER" --licenses
+
+          echo "--- sdkmanager --list (required packages) ---"
+          "$SDK_MANAGER" --list \
+            | grep -E "platform-tools|platforms;android-37\.0|build-tools;(37\.0\.0|36\.0\.0)|cmdline-tools;24\.0" \
+            | head -n 80 || true
+
+          test -d "$ANDROID_HOME/platforms/android-37.0"
+          test -d "$ANDROID_HOME/build-tools/37.0.0"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+
+          {
+            echo "ANDROID_HOME=$ANDROID_HOME"
+            echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          } >> "$GITHUB_ENV"
+
+      - name: Point Gradle at the installed SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${ANDROID_SDK_ROOT:=$HOME/.android/sdk}"
+          : "${ANDROID_HOME:=$ANDROID_SDK_ROOT}"
+          export ANDROID_SDK_ROOT ANDROID_HOME
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > android/local.properties
+          {
+            echo "ANDROID_HOME=$ANDROID_HOME"
+            echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          } >> "$GITHUB_ENV"
+          java -version
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --version
+          "$ANDROID_HOME/platform-tools/adb version"
+
+      - name: Verify source audio archive is intact
+        shell: bash
+        run: |
+          set -euo pipefail
+          count="$(git ls-files 'assets/audio/*.mp3' | wc -l)"
+          echo "Tracked MP3 files: $count"
+          test "$count" -eq 65
 
       - name: Install npm dependencies
         run: npm ci
@@ -58,6 +168,20 @@ jobs:
       - name: Build Android debug APK
         working-directory: android
         run: ./gradlew assembleDebug --stacktrace
+
+      - name: Verify APK excludes bundled audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK"
+          AUDIO_ENTRIES="$(unzip -l "$APK" | grep "assets/public/assets/audio/" || true)"
+          if [ -n "$AUDIO_ENTRIES" ]; then
+            echo "ERROR: APK contains bundled audio; it must download at runtime."
+            printf '%s\n' "$AUDIO_ENTRIES" | head -n 20
+            exit 1
+          fi
+          ls -lh "$APK"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

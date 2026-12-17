@@ -273,5 +273,19 @@ export async function initializeAudioPlayer() {
   loadBundle(bundleId, false, true);
 }
 
+// Test/debug helper: returns the currently selected track without relying on
+// the opaque blob URL created by the download manager.
+export function getCurrentTrackInfo() {
+  const tracks = bundleTracks(bundleId);
+  const track = tracks[trackIndex];
+  if (!track) return null;
+  return {
+    bundleId,
+    index: trackIndex,
+    filename: trackFilename(track.src),
+    src: track.src,
+  };
+}
+
 // Public: used by download manager UI to refresh player after a download completes.
 export { loadBundle, bundleId, repeating };
