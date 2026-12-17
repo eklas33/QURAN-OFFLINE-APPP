@@ -1,8 +1,24 @@
 // Shared audio catalog: bundle -> track filenames.
 // Both the player and the download manager read from here (no circular import).
+// Base URL where the audio MP3s are served (your Vercel deployment).
+// Override the meta tag <meta name="audio-base-url" content="..."> in index.html,
+// or set DEFAULT_AUDIO_BASE_URL here (single place to edit).
+export const DEFAULT_AUDIO_BASE_URL = "";
+
 export const AUDIO_BASE_URL = (() => {
-  const meta = document.querySelector("meta[name=\"audio-base-url\"]");
-  return meta ? meta.content.trim() : window.location.origin;
+  if (typeof document !== "undefined" && document.querySelector) {
+    const meta = document.querySelector("meta[name=\"audio-base-url\"]");
+    if (meta && meta.content && meta.content.trim()) return meta.content.trim();
+  }
+  if (typeof window !== "undefined" && window.location) {
+    const origin = window.location.origin;
+    const isHttp = origin && (origin.startsWith("http://") || origin.startsWith("https://"));
+    if (isHttp) return origin;
+    // Native WebView (capacitor://localhost, file://): fall back to configured default.
+    if (DEFAULT_AUDIO_BASE_URL) return DEFAULT_AUDIO_BASE_URL;
+    return origin;
+  }
+  return DEFAULT_AUDIO_BASE_URL || "http://localhost";
 })();
 
 const audioFile = (src, title = src) => ({ src: `assets/audio/${src}`, title, description: "Local recitation" });
