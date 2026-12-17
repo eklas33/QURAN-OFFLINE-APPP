@@ -47,7 +47,7 @@ jobs:
         run: |
           printf 'sdk.dir=%s\n' "$ANDROID_HOME" > android/local.properties
           java -version
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --version
+          sdkmanager --version
 
       - name: Verify source audio archive is intact
         shell: bash
